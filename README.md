@@ -14,6 +14,12 @@
 `npx playwright test --headed`
 - view report  
 `npx playwright show-report`
+- check playwright version  
+`npm outdated @playwright/test`
+- update playwright 
+`npm i @playwright/test`
+- update browsers 
+`npx playwright install`
 
 ## Playwright Config modifications
 - config file `playwright.config.ts`

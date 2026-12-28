@@ -1,33 +1,53 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Login tests", () => {
+  const url = "https://demo-bank.vercel.app/";
+
   test("Correct credentials login", async ({ page }) => {
-    await page.goto("https://demo-bank.vercel.app/");
-    await page.getByTestId("login-input").fill("test0001");
-    await page.getByTestId("password-input").fill("placehol");
+    //Arrange
+    const userId = "test0001";
+    const userPassword = "placehol";
+    const expectedUserName = "Jan Demobankowy";
+
+    //Act
+    await page.goto(url);
+    await page.getByTestId("login-input").fill(userId);
+    await page.getByTestId("password-input").fill(userPassword);
     await page.getByTestId("login-button").click();
 
-    await expect(page.getByTestId("user-name")).toHaveText("Jan Demobankowy");
+    //Assert
+    await expect(page.getByTestId("user-name")).toHaveText(expectedUserName);
   });
 
   test("Incorrect username login", async ({ page }) => {
-    await page.goto("https://demo-bank.vercel.app/");
-    await page.getByTestId("login-input").fill("test002");
+    //Arrange
+    const userId = "test02";
+    const expectedError = "identyfikator ma min. 8 znaków";
+
+    //Act
+    await page.goto(url);
+    await page.getByTestId("login-input").fill(userId);
     await page.getByTestId("login-input").blur();
 
-    await expect(page.getByTestId("error-login-id")).toHaveText(
-      "identyfikator ma min. 8 znaków",
-    );
+    //Assert
+    await expect(page.getByTestId("error-login-id")).toHaveText(expectedError);
   });
 
   test("Incorrect password login", async ({ page }) => {
-    await page.goto("https://demo-bank.vercel.app/");
-    await page.getByTestId("login-input").fill("test0003");
-    await page.getByTestId("password-input").fill("123");
+    //Arrange
+    const userId = "test0003";
+    const userPassword = "123";
+    const expectedError = "hasło ma min. 8 znaków";
+
+    //Act
+    await page.goto(url);
+    await page.getByTestId("login-input").fill(userId);
+    await page.getByTestId("password-input").fill(userPassword);
     await page.getByTestId("password-input").blur();
 
+    //Assert
     await expect(page.getByTestId("error-login-password")).toHaveText(
-      "hasło ma min. 8 znaków",
+      expectedError,
     );
   });
 });

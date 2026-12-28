@@ -1,35 +1,55 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Pulpit tests", () => {
+  const url = "https://demo-bank.vercel.app/";
+
   test("Correct payment test", async ({ page }) => {
-    await page.goto("https://demo-bank.vercel.app/");
-    await page.getByTestId("login-input").fill("placehol");
-    await page.getByTestId("password-input").fill("placehol");
+    //This test have problems 
+    //Arrange
+    const userId = "test0001";
+    const userPassword = "placehol";
+    const transferAmount = "120";
+    const transferTitle = "zwrot";
+    const expectedTransferReceiver = "Chuck Demobankowy"
+
+    //Act
+    await page.goto(url);
+    await page.getByTestId("login-input").fill(userId);
+    await page.getByTestId("password-input").fill(userPassword);
     await page.getByTestId("login-button").click();
 
     await page.locator("#widget_1_transfer_receiver").selectOption("2");
-    await page.locator("#widget_1_transfer_amount").fill("120");
-    await page.locator("#widget_1_transfer_title").fill("zwrot");
+    await page.locator("#widget_1_transfer_amount").fill(transferAmount);
+    await page.locator("#widget_1_transfer_title").fill(transferTitle);
     await page.getByRole("button", { name: "wykonaj" }).click();
 
+    // Assert
     await expect(page.locator("#show_messages")).toHaveText(
-      "Przelew wykonany! Chuck Demobankowy - 120,00PLN - zwrot",
-    );
+    `Przelew wykonany! ${expectedTransferReceiver} - ${transferAmount},00PLN - ${transferTitle}`
+  );
   });
 
   test("Successful mobile top-up", async ({ page }) => {
-    await page.goto("https://demo-bank.vercel.app/");
-    await page.getByTestId("login-input").fill("placehol");
-    await page.getByTestId("password-input").fill("placehol");
+    //Arrange
+    const userId = "test0002";
+    const userPassword = "placehol";
+    const topUpAmount = "50";
+    const topUpReceiver = "500 xxx xxx";
+
+    //Act
+    await page.goto(url);
+    await page.getByTestId("login-input").fill(userId);
+    await page.getByTestId("password-input").fill(userPassword);
     await page.getByTestId("login-button").click();
 
-    await page.locator("#widget_1_topup_receiver").selectOption("500 xxx xxx");
-    await page.locator("#widget_1_topup_amount").fill("50");
+    await page.locator("#widget_1_topup_receiver").selectOption(topUpReceiver);
+    await page.locator("#widget_1_topup_amount").fill(topUpAmount);
     await page.getByRole("checkbox", { name: "zapoznałem się z regulaminem" }).check();
     await page.getByRole("button", { name: "doładuj telefon" }).click();
 
+    //Assert
     await expect(page.locator("#show_messages")).toHaveText(
-      "Doładowanie wykonane! 50,00PLN na numer 500 xxx xxx",
+      `Doładowanie wykonane! ${topUpAmount},00PLN na numer ${topUpReceiver}`,
     );
   });
 });
