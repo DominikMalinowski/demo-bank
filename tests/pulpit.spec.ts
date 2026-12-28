@@ -5,14 +5,14 @@ test.describe('Pulpit tests', () => {
 
   test('Correct payment test', async ({ page }) => {
     //This test have problems
+
     //Arrange
     const userId = 'test0001';
     const userPassword = 'placehol';
-    const transferAmount = '120';
-    const transferTitle = 'zwrot';
-    const expectedTransferReceiver = 'Chuck Demobankowy';
+    const transferAmount = '150';
+    const transferTitle = 'test';
 
-    //Act
+    //Act 
     await page.goto(url);
     await page.getByTestId('login-input').fill(userId);
     await page.getByTestId('password-input').fill(userPassword);
@@ -22,10 +22,11 @@ test.describe('Pulpit tests', () => {
     await page.locator('#widget_1_transfer_amount').fill(transferAmount);
     await page.locator('#widget_1_transfer_title').fill(transferTitle);
     await page.getByRole('button', { name: 'wykonaj' }).click();
+    await page.getByTestId('close-button').click();
 
-    // Assert
+    //Assert
     await expect(page.locator('#show_messages')).toHaveText(
-      `Przelew wykonany! ${expectedTransferReceiver} - ${transferAmount},00PLN - ${transferTitle}`,
+      `Przelew wykonany! Chuck Demobankowy - ${transferAmount},00PLN - ${transferTitle}`,
     );
   });
 
