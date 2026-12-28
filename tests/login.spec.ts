@@ -1,7 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Login tests', () => {
-  const url = 'https://demo-bank.vercel.app/';
+  
+  test.beforeEach(async({ page }) => {
+    const url = 'https://demo-bank.vercel.app/';
+    await page.goto(url);
+  })
 
   test('Correct credentials login', async ({ page }) => {
     //Arrange
@@ -10,7 +14,6 @@ test.describe('Login tests', () => {
     const expectedUserName = 'Jan Demobankowy';
 
     //Act
-    await page.goto(url);
     await page.getByTestId('login-input').fill(userId);
     await page.getByTestId('password-input').fill(userPassword);
     await page.getByTestId('login-button').click();
@@ -25,7 +28,6 @@ test.describe('Login tests', () => {
     const expectedError = 'identyfikator ma min. 8 znaków';
 
     //Act
-    await page.goto(url);
     await page.getByTestId('login-input').fill(userId);
     await page.getByTestId('login-input').blur();
 
@@ -40,7 +42,6 @@ test.describe('Login tests', () => {
     const expectedError = 'hasło ma min. 8 znaków';
 
     //Act
-    await page.goto(url);
     await page.getByTestId('login-input').fill(userId);
     await page.getByTestId('password-input').fill(userPassword);
     await page.getByTestId('password-input').blur();

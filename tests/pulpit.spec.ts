@@ -1,23 +1,26 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Pulpit tests', () => {
-  const url = 'https://demo-bank.vercel.app/';
-
-  test('Correct payment test', async ({ page }) => {
-    //This test have problems
-
+  test.beforeEach(async ({ page }) => {
     //Arrange
+    const url = 'https://demo-bank.vercel.app/';
     const userId = 'test0001';
     const userPassword = 'placehol';
-    const transferAmount = '150';
-    const transferTitle = 'test';
 
-    //Act 
+    //Act
     await page.goto(url);
     await page.getByTestId('login-input').fill(userId);
     await page.getByTestId('password-input').fill(userPassword);
     await page.getByTestId('login-button').click();
+  });
 
+  test('Correct payment test', async ({ page }) => {
+    //This test have problems
+    //Arrange
+    const transferAmount = '150';
+    const transferTitle = 'test';
+
+    //Act
     await page.locator('#widget_1_transfer_receiver').selectOption('2');
     await page.locator('#widget_1_transfer_amount').fill(transferAmount);
     await page.locator('#widget_1_transfer_title').fill(transferTitle);
@@ -32,17 +35,10 @@ test.describe('Pulpit tests', () => {
 
   test('Successful mobile top-up', async ({ page }) => {
     //Arrange
-    const userId = 'test0002';
-    const userPassword = 'placehol';
     const topUpAmount = '50';
     const topUpReceiver = '500 xxx xxx';
 
     //Act
-    await page.goto(url);
-    await page.getByTestId('login-input').fill(userId);
-    await page.getByTestId('password-input').fill(userPassword);
-    await page.getByTestId('login-button').click();
-
     await page.locator('#widget_1_topup_receiver').selectOption(topUpReceiver);
     await page.locator('#widget_1_topup_amount').fill(topUpAmount);
     await page
