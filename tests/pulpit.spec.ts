@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test';
+import { loginData } from '../test-data/login.data';
 
 test.describe('Pulpit tests', () => {
   test.beforeEach(async ({ page }) => {
     //Arrange
     const url = 'https://demo-bank.vercel.app/';
-    const userId = 'test0001';
-    const userPassword = 'placehol';
+    await page.goto(url);
+
+    const userId = loginData.userId;
+    const userPassword = loginData.userPassword;
 
     //Act
     await page.goto(url);
@@ -28,6 +31,7 @@ test.describe('Pulpit tests', () => {
     await page.getByTestId('close-button').click();
 
     //Assert
+    await expect(page.locator('#show_messages')).toBeVisible();
     await expect(page.locator('#show_messages')).toHaveText(
       `Przelew wykonany! Chuck Demobankowy - ${transferAmount},00PLN - ${transferTitle}`,
     );
@@ -47,14 +51,13 @@ test.describe('Pulpit tests', () => {
     await page.getByRole('button', { name: 'doładuj telefon' }).click();
 
     //Assert
+    await expect(page.locator('#show_messages')).toBeVisible();
     await expect(page.locator('#show_messages')).toHaveText(
       `Doładowanie wykonane! ${topUpAmount},00PLN na numer ${topUpReceiver}`,
     );
   });
 
-  test('Correct balance agter successful mobile top-up', async ({
-    page,
-  }) => {
+  test('Correct balance agter successful mobile top-up', async ({ page }) => {
     //Arrange
     const topUpAmount = '50';
     const topUpReceiver = '500 xxx xxx';
@@ -70,6 +73,7 @@ test.describe('Pulpit tests', () => {
     await page.getByRole('button', { name: 'doładuj telefon' }).click();
 
     //Assert
+    await expect(page.locator('#money_value')).toBeVisible();
     await expect(page.locator('#money_value')).toHaveText(`${expectedBalance}`);
   });
 });

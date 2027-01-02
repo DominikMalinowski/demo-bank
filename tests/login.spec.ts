@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
+import { loginData } from '../test-data/login.data';
 
 test.describe('Login tests', () => {
-  
-  test.beforeEach(async({ page }) => {
+  test.beforeEach(async ({ page }) => {
     const url = 'https://demo-bank.vercel.app/';
     await page.goto(url);
-  })
+  });
 
   test('Correct credentials login', async ({ page }) => {
     //Arrange
-    const userId = 'test0001';
-    const userPassword = 'placehol';
+    const userId = loginData.userId;
+    const userPassword = loginData.userPassword;
     const expectedUserName = 'Jan Demobankowy';
 
     //Act
@@ -37,7 +37,7 @@ test.describe('Login tests', () => {
 
   test('Incorrect password login', async ({ page }) => {
     //Arrange
-    const userId = 'test0003';
+    const userId = loginData.userId;
     const userPassword = '123';
     const expectedError = 'hasło ma min. 8 znaków';
 
